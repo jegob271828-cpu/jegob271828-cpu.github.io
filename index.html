@@ -54,10 +54,13 @@
   footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
 </style>
 <style>
-  /* 자주색 배경 */
-  :root { --bg:#ffd1dc; --card:#fff; --text:#fff; --muted:#f3cfe2; --border:#e3b7d0; --accent:#fff; --accent-text:#ffd1dc; }
-  .card { color:#33232a; }
-  .btn.sub { background:transparent; color:#fff; border-color:#fff; }
+  /* 배경 꾸미기: 자주색에서 연분홍으로 번지는 배경 + 흰 종이 */
+  :root { --bg:#f8d7e3; --card:#fff6f9; --text:#3a2432; --muted:#85627a; --border:#efd0dc; --accent:#8a2860; --accent-text:#fff; }
+  html { min-height:100%; background:#f8d7e3; }
+  body { min-height:100vh; background:linear-gradient(180deg, #7b1f5c 0, #c4668f 220px, #f8d7e3 480px) no-repeat, #f8d7e3; }
+  main { background:#fff; border-radius:24px; padding:40px 24px 28px; box-shadow:0 16px 40px rgba(90,20,60,.22); }
+  h1 { color:#7b1f5c; font-size:36px; }
+  h2 { color:#7b1f5c; }
 </style>
 </head>
 <body>
