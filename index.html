@@ -4,7 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="naver-site-verification" content="2d559fe5e3d6faa7e6e6042d183dfbb33ad73363" />
+<script>
+(function () {
+  try {
+    // 주소에 ?intro 가 있으면 소개 페이지를 그대로 보여 줌
+    if (location.search.indexOf('intro') !== -1) return;
+    // 사전 페이지에서 링크를 눌러 온 경우는 그대로 둠
+    if (document.referrer.indexOf(location.origin + '/gooditmal/') === 0) return;
 
+    var s = JSON.parse(localStorage.getItem('gooditmal-state') || 'null');
+    // 30분 안에 사전을 쓴 기록이 있으면 검색 페이지로 이동
+    if (s && s.t && Date.now() - s.t < 30 * 60 * 1000) {
+      location.replace('/gooditmal/');
+    }
+  } catch (e) {}
+})();
+</script>
 <title>굳있말 큰말긃 - 고유어 사전, 순우리말 뜻풀이</title>
 <meta name="description" content="굳있말 큰말긃은 한자어·외래어를 대신할 고유어(순우리말)를 찾아보는 온라인 사전입니다. 낱말을 검색하고 뜻과 대응 고유어를 확인하세요.">
 <meta name="keywords" content="고유어 사전, 순우리말 사전, 우리말 사전, 굳있말, 큰말긃, 순우리말 뜻">
