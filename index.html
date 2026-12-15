@@ -7,15 +7,25 @@
 <script>
 (function () {
   try {
-    // 주소에 ?intro 가 있으면 소개 페이지를 그대로 보여 줌
     if (location.search.indexOf('intro') !== -1) return;
-    // 사전 페이지에서 링크를 눌러 온 경우는 그대로 둠
     if (document.referrer.indexOf(location.origin + '/gooditmal/') === 0) return;
 
-    var s = JSON.parse(localStorage.getItem('gooditmal-state') || 'null');
-    // 30분 안에 사전을 쓴 기록이 있으면 검색 페이지로 이동
-    if (s && s.t && Date.now() - s.t < 30 * 60 * 1000) {
-      location.replace('/gooditmal/');
+    var LIMIT = 30 * 60 * 1000;   // 30분 (하루로 하려면 24 * 60 * 60 * 1000)
+    var cands = [
+      { key: 'gooditmal-state',   path: '/gooditmal/' },   // 검색 페이지
+      { key: 'gooditmal-w-state', path: null }             // 목록·단어 페이지 (저장된 경로 사용)
+    ];
+    var best = null;
+
+    cands.forEach(function (c) {
+      var s = JSON.parse(localStorage.getItem(c.key) || 'null');
+      if (!s || !s.t || Date.now() - s.t > LIMIT) return;
+      if (!best || s.t > best.t) best = { t: s.t, path: c.path || s.path };
+    });
+
+    // 사이트 안의 경로만 허용
+    if (best && typeof best.path === 'string' && best.path.indexOf('/gooditmal/') === 0) {
+      location.replace(best.path);
     }
   } catch (e) {}
 })();
